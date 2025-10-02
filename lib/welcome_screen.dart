@@ -17,10 +17,9 @@ class WelcomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Logo (temporal, reemplaza por Image.asset si tienes logo)
-                Icon(
-                  Icons.nightlight_round,
-                  size: 100,
-                  color: const Color(0xFF5C3D56),
+                Image.asset(
+                  "assets/welcome.png", // 👈 asegúrate de agregar la mariposa aquí
+                  height: 180,
                 ),
                 const SizedBox(height: 24),
 

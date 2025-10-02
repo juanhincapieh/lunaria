@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'welcome_screen.dart';
 
 void main() {
@@ -11,15 +12,27 @@ class LunariaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Lunaria',
       debugShowCheckedModeBanner: false,
+      title: 'Lunaria',
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFE07A7A), // Rosado principal
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.purple),
+        fontFamily: 'Roboto',
       ),
+
+      // Pantalla inicial → Bienvenida
       home: const WelcomeScreen(),
+
+      // Localización para soportar español e inglés (DatePicker, etc.)
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('es', 'ES'), // Español
+        Locale('en', 'US'), // Inglés
+      ],
     );
   }
 }
